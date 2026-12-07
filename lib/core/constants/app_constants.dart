@@ -8,19 +8,23 @@ class AppConstants {
   static const String appTagline = 'Cravings delivered fresh & fast';
   static const String appVersion = '1.0.0';
 
+  static const String productionApiBaseUrl =
+      'https://food-app-rho-ashen.vercel.app/api/v1';
+
   /// Unified Next.js API base URL shared by Flutter & React Admin.
   /// Override at build/run time via `--dart-define=API_BASE_URL=...`.
   static String get apiBaseUrl {
     const envUrl = String.fromEnvironment('API_BASE_URL');
     if (envUrl.isNotEmpty) return envUrl;
+    if (kReleaseMode) return productionApiBaseUrl;
     if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
       return 'http://10.0.2.2:3000/api/v1';
     }
     return 'http://localhost:3000/api/v1';
   }
 
-  static const Duration apiConnectTimeout = Duration(seconds: 4);
-  static const Duration apiReceiveTimeout = Duration(seconds: 8);
+  static const Duration apiConnectTimeout = Duration(seconds: 10);
+  static const Duration apiReceiveTimeout = Duration(seconds: 15);
 
   // SharedPreferences keys
   static const String prefSelectedLocation = 'selected_delivery_location';
